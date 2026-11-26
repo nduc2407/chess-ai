@@ -20,7 +20,7 @@ Dự án hiện thực hóa một hệ thống Game AI Cờ vua chuẩn FIDE $8 
 | **Cấp 4** | `Level4_MCTS_UCT`   | Bắt buộc  | Vanilla MCTS (UCB1/UCT) với mô phỏng cắt ngưỡng (`max_rollout_depth: 60`, rollout ưu tiên `see_capture >= 0`), phát hiện lặp 3 lần và định giá tĩnh. |
 | **Cấp 5** | `Level5_Supervised` | Bắt buộc  | Mạng Dual-Head ResNet (6 blocks, 64 filters) đầu vào Tensor `(18, 8, 8)` góc nhìn bên đi, huấn luyện từ **1.000.000 mẫu Lichess Elite** (Top-1 `34.41%`, Top-3 `60.74%`). |
 | **Cấp 6** | `Level6_RL_KRK`     |  Mở rộng  | Học tăng cường **Afterstate TD($\lambda$) + đối xứng D4** chuyên biệt trên các cờ tàn ít quân **KQK (`100%`), KRK (`98%`), KPK (`75%`)**, đối chứng Batch REINFORCE. |
-| **Cấp 7** | `Level7_GuidedMCTS` |  Mở rộng  | AlphaGo-inspired Guided MCTS (PUCT + FPU + Tree Reuse + Batched GPU) tích hợp Policy Prior $P(s, a)$ và Value Head $V(s)$ của Cấp 5. |
+| **Cấp 7** | `Level7_GuidedMCTS` |  Mở rộng  | AlphaGo-inspired Guided MCTS (PUCT + FPU + Tree Reuse + Multi-Game Batched GPU) tích hợp Policy Prior Cấp 5 & `ValueTowerV2` (`5×128` SE-Axial + Attack Planes, `#1 Elo 1744.9` trên 4.200 ván). |
 | **Cấp 8** | `Level8_AlphaZero`  |  Mở rộng  | Vòng lặp Self-Play PUCT + Circular Replay Buffer + Checkpoint Arena Gating (ngưỡng thắng $\ge 55\%$, bảo toàn Champion chống suy thoái). |
 
 ---
@@ -35,7 +35,7 @@ Dự án hiện thực hóa một hệ thống Game AI Cờ vua chuẩn FIDE $8 
   - [`resources/benchmark_positions.epd`](resources/benchmark_positions.epd): Bộ 50 thế cờ chiến thuật chuẩn Win At Chess (`WAC.001` – `WAC.050`).
   - [`resources/openings_50.epd`](resources/openings_50.epd): Bộ 50 thế cờ khai cuộc cân bằng (6–8 plies) phục vụ giải đấu Arena.
 - **Kết quả thực nghiệm & Trọng số nộp bài (`results/`, `checkpoints/`, `report/` — được commit):**
-  - `checkpoints/`: Lưu trữ trực tiếp `best_model.pt` (Level 5 v2), `l6_krk_qtable.pkl` (Level 6 Afterstate TD($\lambda$)+D4) và `l8_alphazero_best.pt` (Level 8 Champion).
+  - `checkpoints/`: Lưu trữ trực tiếp `best_model.pt` (Level 5 v2), `l6_krk_qtable.pkl` (Level 6 Afterstate TD($\lambda$)+D4), `l7_value_v2.pt` (Level 7 `ValueTowerV2`) và `l8_alphazero_best.pt` (Level 8 Champion).
   - `results/`: Lưu trữ log thi đấu chuẩn hóa 200 ván/cặp (`round_robin_200/`, `dual_mode_200/`), `full_leaderboard/`, `round_robin/`, kết quả `ablation1/`, `ablation2/`, `training/` và biểu đồ `figures/`.
   - `notebooks/`: Bộ 6 notebook phân tích theo chuyên đề (`01`–`06`) và `analysis.ipynb` tổng hợp (chi tiết tại [`docs/NOTEBOOKS_GUIDE.md`](docs/NOTEBOOKS_GUIDE.md)).
   - `report/`: Chứa báo cáo 5 chương, slide thuyết trình, poster A0 và link video demo.

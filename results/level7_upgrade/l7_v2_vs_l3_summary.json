@@ -1,0 +1,249 @@
+{
+  "label": "Level7_v2_PureNeuralMCTS_700sims",
+  "device": "cuda",
+  "checkpoint": "C:\\chess\\101_TTNTNC\\checkpoints\\l7_value_v2.pt",
+  "l7_config": {
+    "name": "Level7_v2_700sims",
+    "simulations": 700,
+    "c_puct": 1.3,
+    "fpu_reduction": 0.25,
+    "batch_size": 16,
+    "device": "cuda",
+    "tactical_guardrail": true
+  },
+  "l3_max_nodes": 4000,
+  "games": 20,
+  "wins": 10,
+  "draws": 2,
+  "losses": 8,
+  "score_pct": 55.0,
+  "wilson_ci95_pct": [
+    34.21,
+    74.18
+  ],
+  "l7_mean_latency_ms": 696.2,
+  "l3_mean_latency_ms": 368.4,
+  "elapsed_sec": 1010.9,
+  "games_detail": [
+    {
+      "game": 1,
+      "opening_idx": 0,
+      "l7_color": "W",
+      "result": "1-0",
+      "l7_score": 1.0,
+      "termination": "checkmate",
+      "plies": 127,
+      "l7_avg_ms": 774.35,
+      "l3_avg_ms": 360.433
+    },
+    {
+      "game": 2,
+      "opening_idx": 0,
+      "l7_color": "B",
+      "result": "1-0",
+      "l7_score": 0.0,
+      "termination": "checkmate",
+      "plies": 117,
+      "l7_avg_ms": 591.735,
+      "l3_avg_ms": 354.196
+    },
+    {
+      "game": 3,
+      "opening_idx": 1,
+      "l7_color": "W",
+      "result": "1-0",
+      "l7_score": 1.0,
+      "termination": "checkmate",
+      "plies": 179,
+      "l7_avg_ms": 610.111,
+      "l3_avg_ms": 317.237
+    },
+    {
+      "game": 4,
+      "opening_idx": 1,
+      "l7_color": "B",
+      "result": "1-0",
+      "l7_score": 0.0,
+      "termination": "checkmate",
+      "plies": 73,
+      "l7_avg_ms": 691.132,
+      "l3_avg_ms": 335.107
+    },
+    {
+      "game": 5,
+      "opening_idx": 2,
+      "l7_color": "W",
+      "result": "1-0",
+      "l7_score": 1.0,
+      "termination": "checkmate",
+      "plies": 107,
+      "l7_avg_ms": 609.57,
+      "l3_avg_ms": 358.319
+    },
+    {
+      "game": 6,
+      "opening_idx": 2,
+      "l7_color": "B",
+      "result": "0-1",
+      "l7_score": 1.0,
+      "termination": "checkmate",
+      "plies": 38,
+      "l7_avg_ms": 704.249,
+      "l3_avg_ms": 398.403
+    },
+    {
+      "game": 7,
+      "opening_idx": 3,
+      "l7_color": "W",
+      "result": "1-0",
+      "l7_score": 1.0,
+      "termination": "checkmate",
+      "plies": 117,
+      "l7_avg_ms": 676.291,
+      "l3_avg_ms": 372.855
+    },
+    {
+      "game": 8,
+      "opening_idx": 3,
+      "l7_color": "B",
+      "result": "0-1",
+      "l7_score": 1.0,
+      "termination": "checkmate",
+      "plies": 154,
+      "l7_avg_ms": 637.478,
+      "l3_avg_ms": 312.496
+    },
+    {
+      "game": 9,
+      "opening_idx": 4,
+      "l7_color": "W",
+      "result": "1-0",
+      "l7_score": 1.0,
+      "termination": "checkmate",
+      "plies": 55,
+      "l7_avg_ms": 749.816,
+      "l3_avg_ms": 407.207
+    },
+    {
+      "game": 10,
+      "opening_idx": 4,
+      "l7_color": "B",
+      "result": "0-1",
+      "l7_score": 1.0,
+      "termination": "checkmate",
+      "plies": 116,
+      "l7_avg_ms": 646.443,
+      "l3_avg_ms": 344.304
+    },
+    {
+      "game": 11,
+      "opening_idx": 5,
+      "l7_color": "W",
+      "result": "1-0",
+      "l7_score": 1.0,
+      "termination": "checkmate",
+      "plies": 89,
+      "l7_avg_ms": 666.623,
+      "l3_avg_ms": 378.565
+    },
+    {
+      "game": 12,
+      "opening_idx": 5,
+      "l7_color": "B",
+      "result": "1-0",
+      "l7_score": 0.0,
+      "termination": "checkmate",
+      "plies": 35,
+      "l7_avg_ms": 717.957,
+      "l3_avg_ms": 369.46
+    },
+    {
+      "game": 13,
+      "opening_idx": 6,
+      "l7_color": "W",
+      "result": "0-1",
+      "l7_score": 0.0,
+      "termination": "checkmate",
+      "plies": 56,
+      "l7_avg_ms": 693.227,
+      "l3_avg_ms": 359.317
+    },
+    {
+      "game": 14,
+      "opening_idx": 6,
+      "l7_color": "B",
+      "result": "1-0",
+      "l7_score": 0.0,
+      "termination": "checkmate",
+      "plies": 87,
+      "l7_avg_ms": 699.969,
+      "l3_avg_ms": 389.663
+    },
+    {
+      "game": 15,
+      "opening_idx": 7,
+      "l7_color": "W",
+      "result": "0-1",
+      "l7_score": 0.0,
+      "termination": "checkmate",
+      "plies": 98,
+      "l7_avg_ms": 755.745,
+      "l3_avg_ms": 395.153
+    },
+    {
+      "game": 16,
+      "opening_idx": 7,
+      "l7_color": "B",
+      "result": "1-0",
+      "l7_score": 0.0,
+      "termination": "checkmate",
+      "plies": 113,
+      "l7_avg_ms": 671.222,
+      "l3_avg_ms": 371.923
+    },
+    {
+      "game": 17,
+      "opening_idx": 8,
+      "l7_color": "W",
+      "result": "1/2-1/2",
+      "l7_score": 0.5,
+      "termination": "threefold_repetition",
+      "plies": 109,
+      "l7_avg_ms": 792.479,
+      "l3_avg_ms": 411.72
+    },
+    {
+      "game": 18,
+      "opening_idx": 8,
+      "l7_color": "B",
+      "result": "1-0",
+      "l7_score": 0.0,
+      "termination": "checkmate",
+      "plies": 97,
+      "l7_avg_ms": 705.453,
+      "l3_avg_ms": 357.346
+    },
+    {
+      "game": 19,
+      "opening_idx": 9,
+      "l7_color": "W",
+      "result": "1/2-1/2",
+      "l7_score": 0.5,
+      "termination": "threefold_repetition",
+      "plies": 71,
+      "l7_avg_ms": 865.636,
+      "l3_avg_ms": 415.539
+    },
+    {
+      "game": 20,
+      "opening_idx": 9,
+      "l7_color": "B",
+      "result": "0-1",
+      "l7_score": 1.0,
+      "termination": "checkmate",
+      "plies": 72,
+      "l7_avg_ms": 664.792,
+      "l3_avg_ms": 359.44
+    }
+  ]
+}

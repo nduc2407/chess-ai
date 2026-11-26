@@ -149,58 +149,58 @@
       "agent_a": "Level7_GuidedMCTS",
       "agent_b": "Level5_Supervised",
       "mode": "Workload",
-      "budget_desc": "L7 100 sims vs L5 Policy-only",
+      "budget_desc": "L7 500 sims vs L5 Policy-only",
       "games": 200,
-      "wins": 190,
-      "draws": 10,
+      "wins": 196,
+      "draws": 4,
       "losses": 0,
-      "score_pct": 97.5,
-      "white_score_pct": 97.0,
-      "black_score_pct": 98.0,
+      "score_pct": 99.0,
+      "white_score_pct": 99.0,
+      "black_score_pct": 99.0,
       "wilson_ci_95": [
-        94.28,
-        98.93
+        96.43,
+        99.73
       ],
       "bootstrap_ci_95": [
-        96.0,
-        98.75
+        98.0,
+        99.75
       ],
-      "a_mean_latency_ms": 809.4,
-      "a_p95_latency_ms": 1643.2,
-      "b_mean_latency_ms": 8.4,
-      "b_p95_latency_ms": 17.7,
-      "a_avg_nps_or_sps": 126.4,
-      "b_avg_nps_or_sps": 121.9,
-      "avg_plies": 85.3
+      "a_mean_latency_ms": 599.0,
+      "a_p95_latency_ms": 963.6,
+      "b_mean_latency_ms": 0.7,
+      "b_p95_latency_ms": 1.3,
+      "a_avg_nps_or_sps": 798.5,
+      "b_avg_nps_or_sps": 1433.4,
+      "avg_plies": 69.2
     },
     {
       "matchup_id": "M4_WL_L3_vs_L7",
       "agent_a": "Level3_AlphaBeta",
       "agent_b": "Level7_GuidedMCTS",
       "mode": "Workload",
-      "budget_desc": "L3 max_nodes=4000 vs L7 100 sims",
+      "budget_desc": "L3 max_nodes=4000 vs L7 500 sims",
       "games": 200,
-      "wins": 144,
-      "draws": 34,
-      "losses": 22,
-      "score_pct": 80.5,
-      "white_score_pct": 80.0,
-      "black_score_pct": 81.0,
+      "wins": 50,
+      "draws": 47,
+      "losses": 103,
+      "score_pct": 36.75,
+      "white_score_pct": 40.0,
+      "black_score_pct": 33.5,
       "wilson_ci_95": [
-        74.46,
-        85.39
+        30.38,
+        43.62
       ],
       "bootstrap_ci_95": [
-        75.5,
-        85.0
+        30.75,
+        42.75
       ],
-      "a_mean_latency_ms": 455.5,
-      "a_p95_latency_ms": 718.0,
-      "b_mean_latency_ms": 618.1,
-      "b_p95_latency_ms": 1097.2,
-      "a_avg_nps_or_sps": 8481.5,
-      "b_avg_nps_or_sps": 160.1,
-      "avg_plies": 74.0
+      "a_mean_latency_ms": 402.6,
+      "a_p95_latency_ms": 600.0,
+      "b_mean_latency_ms": 647.4,
+      "b_p95_latency_ms": 1304.8,
+      "a_avg_nps_or_sps": 9764.4,
+      "b_avg_nps_or_sps": 762.5,
+      "avg_plies": 104.1
     },
     {
       "matchup_id": "M5_TC_L3_vs_L2",
@@ -238,27 +238,27 @@
       "mode": "Time-Control",
       "budget_desc": "Cùng 0.15s/nước (Time-Control)",
       "games": 200,
-      "wins": 153,
-      "draws": 28,
-      "losses": 19,
-      "score_pct": 83.5,
-      "white_score_pct": 87.0,
-      "black_score_pct": 80.0,
+      "wins": 127,
+      "draws": 51,
+      "losses": 22,
+      "score_pct": 76.25,
+      "white_score_pct": 81.0,
+      "black_score_pct": 71.5,
       "wilson_ci_95": [
-        77.73,
-        88.0
+        69.89,
+        81.62
       ],
       "bootstrap_ci_95": [
-        79.5,
-        87.5
+        71.5,
+        80.75
       ],
-      "a_mean_latency_ms": 158.5,
-      "a_p95_latency_ms": 191.0,
-      "b_mean_latency_ms": 149.5,
-      "b_p95_latency_ms": 163.6,
-      "a_avg_nps_or_sps": 8306.9,
-      "b_avg_nps_or_sps": 145.1,
-      "avg_plies": 68.7
+      "a_mean_latency_ms": 161.4,
+      "a_p95_latency_ms": 192.9,
+      "b_mean_latency_ms": 102.0,
+      "b_p95_latency_ms": 172.9,
+      "a_avg_nps_or_sps": 7948.3,
+      "b_avg_nps_or_sps": 332.1,
+      "avg_plies": 79.1
     }
   ]
 }

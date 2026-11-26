@@ -29,6 +29,7 @@ checkpoints/selfplay_iter_*.pt
 !checkpoints/.gitkeep
 !checkpoints/best_model.pt
 !checkpoints/l6_krk_qtable.pkl
+!checkpoints/l7_value_v2.pt
 !checkpoints/l8_alphazero_best.pt
 
 # Runtime debug logs & UI sandbox runs (bỏ qua khi commit; kết quả thực nghiệm chính thức nằm ở results/ được commit)
@@ -36,6 +37,8 @@ logs/*.log
 logs/*.log.*
 !logs/.gitkeep
 results/ui_sandbox/
+results/level7_upgrade/rr*_staging/
+results/level7_upgrade/summary.json
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/

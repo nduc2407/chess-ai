@@ -32,20 +32,26 @@ class Level7GuidedMCTSAgent(BaseAgent):
 
     def __init__(
         self,
-        checkpoint_path: Optional[str] = "checkpoints/best_model.pt",
-        simulations: int = int(_PUCT_CFG.get("default_simulations", 400)),
-        c_puct: float = float(_PUCT_CFG.get("c_puct", 1.414)),
+        checkpoint_path: Optional[str] = None,
+        simulations: int = int(_PUCT_CFG.get("default_simulations", 500)),
+        c_puct: float = float(_PUCT_CFG.get("c_puct", 1.15)),
         eval_mode: bool = True,
         subtree_reuse: bool = bool(_PUCT_CFG.get("subtree_reuse", True)),
         allow_untrained_fallback: bool = True,
         device: Optional[str] = None,
         seed: Optional[int] = 42,
-        fpu_reduction: float = float(_PUCT_CFG.get("fpu_reduction", 0.2)),
+        fpu_reduction: float = float(_PUCT_CFG.get("fpu_reduction", 0.30)),
         eval_cache_size: int = int(_PUCT_CFG.get("eval_cache_size", 8192)),
         batch_size: Optional[int] = None,
+        tactical_guardrail: bool = True,
+        name: str = "Level7_GuidedMCTS",
     ) -> None:
-        super().__init__(name="Level7_GuidedMCTS")
-        self.checkpoint_path = checkpoint_path or "checkpoints/best_model.pt"
+        super().__init__(name=name)
+        if checkpoint_path is None:
+            default_v2 = Path("checkpoints/l7_value_v2.pt")
+            self.checkpoint_path = str(default_v2) if default_v2.exists() else "checkpoints/best_model.pt"
+        else:
+            self.checkpoint_path = checkpoint_path
         self.simulations = simulations
         self.c_puct = c_puct
         self.eval_mode = eval_mode
@@ -54,6 +60,7 @@ class Level7GuidedMCTSAgent(BaseAgent):
         self.seed = seed
         self.fpu_reduction = fpu_reduction
         self.eval_cache_size = eval_cache_size
+        self.tactical_guardrail = tactical_guardrail
         self._rng = np.random.default_rng(seed)
         self._root: Optional[MCTSNode] = None
         self._eval_cache: EvalCache = OrderedDict()
@@ -202,6 +209,7 @@ class Level7GuidedMCTSAgent(BaseAgent):
             eval_cache=self._eval_cache if self.eval_cache_size > 0 else None,
             max_cache_size=self.eval_cache_size,
             batch_size=self.batch_size,
+            tactical_guardrail=self.tactical_guardrail,
         )
         self._root = new_root if self.subtree_reuse else None
         self.last_search_stats = {

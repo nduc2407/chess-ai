@@ -3,210 +3,149 @@
   "games_per_pair": 200,
   "total_pairs": 21,
   "total_games": 4200,
-  "elapsed_sec_l8_addon": 12653.24,
   "leaderboard": [
-    {
-      "agent": "Level3_AlphaBeta",
-      "games": 1200,
-      "wins": 1055,
-      "draws": 99,
-      "losses": 46,
-      "score_pct": 92.04,
-      "white_score_pct": 91.83,
-      "black_score_pct": 92.25,
-      "wilson_ci_95": [
-        90.37,
-        93.44
-      ],
-      "elo": 1698.9,
-      "mean_latency_ms": 528.0,
-      "p95_latency_ms": 1050.5,
-      "checkmate_rate": 91.8,
-      "castling_rate": 67.3,
-      "avg_plies": 56.5
-    },
     {
       "agent": "Level7_GuidedMCTS",
       "games": 1200,
-      "wins": 789,
-      "draws": 157,
-      "losses": 254,
-      "score_pct": 72.29,
-      "white_score_pct": 73.0,
-      "black_score_pct": 71.58,
+      "wins": 1072,
+      "draws": 70,
+      "losses": 58,
+      "score_pct": 92.25,
+      "white_score_pct": 94.0,
+      "black_score_pct": 90.5,
       "wilson_ci_95": [
-        69.69,
-        74.75
+        90.6,
+        93.63
       ],
-      "elo": 1459.0,
-      "mean_latency_ms": 765.7,
-      "p95_latency_ms": 1757.6,
-      "checkmate_rate": 86.9,
-      "castling_rate": 85.8,
-      "avg_plies": 82.6
+      "elo": 1744.9,
+      "mean_latency_ms": 629.9,
+      "p95_latency_ms": 1210.2,
+      "checkmate_rate": 94.2,
+      "castling_rate": 82.2,
+      "avg_plies": 68.7
+    },
+    {
+      "agent": "Level3_AlphaBeta",
+      "games": 1200,
+      "wins": 961,
+      "draws": 112,
+      "losses": 127,
+      "score_pct": 84.75,
+      "white_score_pct": 85.17,
+      "black_score_pct": 84.33,
+      "wilson_ci_95": [
+        82.61,
+        86.67
+      ],
+      "elo": 1636.3,
+      "mean_latency_ms": 519.2,
+      "p95_latency_ms": 1050.5,
+      "checkmate_rate": 90.7,
+      "castling_rate": 66.9,
+      "avg_plies": 61.5
     },
     {
       "agent": "Level8_AlphaZero",
       "games": 1200,
-      "wins": 788,
-      "draws": 157,
-      "losses": 255,
-      "score_pct": 72.21,
-      "white_score_pct": 73.0,
-      "black_score_pct": 71.42,
+      "wins": 716,
+      "draws": 112,
+      "losses": 372,
+      "score_pct": 64.33,
+      "white_score_pct": 64.75,
+      "black_score_pct": 63.92,
       "wilson_ci_95": [
-        69.61,
-        74.67
+        61.58,
+        66.99
       ],
-      "elo": 1458.1,
-      "mean_latency_ms": 699.1,
+      "elo": 1380.4,
+      "mean_latency_ms": 604.3,
       "p95_latency_ms": 1295.2,
-      "checkmate_rate": 86.9,
-      "castling_rate": 86.2,
-      "avg_plies": 82.5
+      "checkmate_rate": 90.7,
+      "castling_rate": 86.1,
+      "avg_plies": 77.3
     },
     {
       "agent": "Level2_Heuristic",
       "games": 1200,
-      "wins": 615,
-      "draws": 146,
-      "losses": 439,
-      "score_pct": 57.33,
-      "white_score_pct": 57.92,
-      "black_score_pct": 56.75,
+      "wins": 586,
+      "draws": 119,
+      "losses": 495,
+      "score_pct": 53.79,
+      "white_score_pct": 55.08,
+      "black_score_pct": 52.5,
       "wilson_ci_95": [
-        54.52,
-        60.1
+        50.96,
+        56.6
       ],
-      "elo": 1300.7,
-      "mean_latency_ms": 28.9,
-      "p95_latency_ms": 76.2,
-      "checkmate_rate": 87.8,
-      "castling_rate": 76.1,
-      "avg_plies": 68.8
+      "elo": 1253.9,
+      "mean_latency_ms": 28.0,
+      "p95_latency_ms": 75.7,
+      "checkmate_rate": 90.1,
+      "castling_rate": 75.4,
+      "avg_plies": 67.6
     },
     {
       "agent": "Level5_Supervised",
       "games": 1200,
       "wins": 277,
-      "draws": 211,
-      "losses": 712,
-      "score_pct": 31.87,
-      "white_score_pct": 32.25,
-      "black_score_pct": 31.5,
+      "draws": 205,
+      "losses": 718,
+      "score_pct": 31.62,
+      "white_score_pct": 32.08,
+      "black_score_pct": 31.17,
       "wilson_ci_95": [
-        29.3,
-        34.57
+        29.06,
+        34.31
       ],
-      "elo": 1007.1,
-      "mean_latency_ms": 8.4,
-      "p95_latency_ms": 17.7,
-      "checkmate_rate": 82.4,
-      "castling_rate": 86.2,
-      "avg_plies": 71.4
+      "elo": 979.9,
+      "mean_latency_ms": 7.1,
+      "p95_latency_ms": 16.7,
+      "checkmate_rate": 82.9,
+      "castling_rate": 86.1,
+      "avg_plies": 68.8
     },
     {
       "agent": "Level4_MCTS_UCT",
       "games": 1200,
-      "wins": 164,
-      "draws": 126,
-      "losses": 910,
-      "score_pct": 18.92,
-      "white_score_pct": 18.58,
-      "black_score_pct": 19.25,
+      "wins": 163,
+      "draws": 117,
+      "losses": 920,
+      "score_pct": 18.46,
+      "white_score_pct": 18.17,
+      "black_score_pct": 18.75,
       "wilson_ci_95": [
-        16.8,
-        21.23
+        16.37,
+        20.75
       ],
-      "elo": 840.8,
-      "mean_latency_ms": 898.3,
-      "p95_latency_ms": 1776.2,
-      "checkmate_rate": 89.5,
-      "castling_rate": 49.8,
-      "avg_plies": 59.2
+      "elo": 807.2,
+      "mean_latency_ms": 899.0,
+      "p95_latency_ms": 1745.9,
+      "checkmate_rate": 90.2,
+      "castling_rate": 48.2,
+      "avg_plies": 53.8
     },
     {
       "agent": "Level1_Random",
       "games": 1200,
       "wins": 1,
-      "draws": 126,
-      "losses": 1073,
-      "score_pct": 5.33,
-      "white_score_pct": 4.83,
-      "black_score_pct": 5.83,
+      "draws": 113,
+      "losses": 1086,
+      "score_pct": 4.79,
+      "white_score_pct": 4.25,
+      "black_score_pct": 5.33,
       "wilson_ci_95": [
-        4.2,
-        6.75
+        3.72,
+        6.15
       ],
-      "elo": 635.4,
+      "elo": 597.3,
       "mean_latency_ms": 0.1,
       "p95_latency_ms": 0.3,
-      "checkmate_rate": 89.5,
-      "castling_rate": 45.6,
-      "avg_plies": 55.3
+      "checkmate_rate": 90.6,
+      "castling_rate": 45.0,
+      "avg_plies": 51.0
     }
   ],
   "pairwise_wdl": {
-    "Level1_Random__vs__Level8_AlphaZero": [
-      0,
-      12,
-      188
-    ],
-    "Level8_AlphaZero__vs__Level1_Random": [
-      188,
-      12,
-      0
-    ],
-    "Level5_Supervised__vs__Level8_AlphaZero": [
-      0,
-      10,
-      190
-    ],
-    "Level8_AlphaZero__vs__Level5_Supervised": [
-      190,
-      10,
-      0
-    ],
-    "Level2_Heuristic__vs__Level8_AlphaZero": [
-      35,
-      44,
-      121
-    ],
-    "Level8_AlphaZero__vs__Level2_Heuristic": [
-      121,
-      44,
-      35
-    ],
-    "Level3_AlphaBeta__vs__Level8_AlphaZero": [
-      144,
-      34,
-      22
-    ],
-    "Level8_AlphaZero__vs__Level3_AlphaBeta": [
-      22,
-      34,
-      144
-    ],
-    "Level7_GuidedMCTS__vs__Level8_AlphaZero": [
-      74,
-      52,
-      74
-    ],
-    "Level8_AlphaZero__vs__Level7_GuidedMCTS": [
-      74,
-      52,
-      74
-    ],
-    "Level4_MCTS_UCT__vs__Level8_AlphaZero": [
-      2,
-      5,
-      193
-    ],
-    "Level8_AlphaZero__vs__Level4_MCTS_UCT": [
-      193,
-      5,
-      2
-    ],
     "Level3_AlphaBeta__vs__Level2_Heuristic": [
       184,
       14,
@@ -228,24 +167,24 @@
       184
     ],
     "Level7_GuidedMCTS__vs__Level5_Supervised": [
-      190,
-      10,
+      196,
+      4,
       0
     ],
     "Level5_Supervised__vs__Level7_GuidedMCTS": [
       0,
-      10,
-      190
-    ],
-    "Level3_AlphaBeta__vs__Level7_GuidedMCTS": [
-      144,
-      34,
-      22
+      4,
+      196
     ],
     "Level7_GuidedMCTS__vs__Level3_AlphaBeta": [
-      22,
-      34,
-      144
+      103,
+      47,
+      50
+    ],
+    "Level3_AlphaBeta__vs__Level7_GuidedMCTS": [
+      50,
+      47,
+      103
     ],
     "Level1_Random__vs__Level2_Heuristic": [
       0,
@@ -287,25 +226,25 @@
       0,
       0
     ],
-    "Level1_Random__vs__Level7_GuidedMCTS": [
-      0,
-      13,
-      187
-    ],
     "Level7_GuidedMCTS__vs__Level1_Random": [
-      187,
-      13,
+      200,
+      0,
       0
     ],
+    "Level1_Random__vs__Level7_GuidedMCTS": [
+      0,
+      0,
+      200
+    ],
     "Level2_Heuristic__vs__Level7_GuidedMCTS": [
-      35,
-      39,
-      126
+      6,
+      12,
+      182
     ],
     "Level7_GuidedMCTS__vs__Level2_Heuristic": [
-      126,
-      39,
-      35
+      182,
+      12,
+      6
     ],
     "Level1_Random__vs__Level4_MCTS_UCT": [
       1,
@@ -347,15 +286,75 @@
       1,
       199
     ],
-    "Level7_GuidedMCTS__vs__Level4_MCTS_UCT": [
-      190,
-      9,
-      1
-    ],
     "Level4_MCTS_UCT__vs__Level7_GuidedMCTS": [
-      1,
-      9,
+      0,
+      0,
+      200
+    ],
+    "Level7_GuidedMCTS__vs__Level4_MCTS_UCT": [
+      200,
+      0,
+      0
+    ],
+    "Level1_Random__vs__Level8_AlphaZero": [
+      0,
+      12,
+      188
+    ],
+    "Level8_AlphaZero__vs__Level1_Random": [
+      188,
+      12,
+      0
+    ],
+    "Level5_Supervised__vs__Level8_AlphaZero": [
+      0,
+      10,
       190
+    ],
+    "Level8_AlphaZero__vs__Level5_Supervised": [
+      190,
+      10,
+      0
+    ],
+    "Level2_Heuristic__vs__Level8_AlphaZero": [
+      35,
+      44,
+      121
+    ],
+    "Level8_AlphaZero__vs__Level2_Heuristic": [
+      121,
+      44,
+      35
+    ],
+    "Level3_AlphaBeta__vs__Level8_AlphaZero": [
+      144,
+      34,
+      22
+    ],
+    "Level8_AlphaZero__vs__Level3_AlphaBeta": [
+      22,
+      34,
+      144
+    ],
+    "Level7_GuidedMCTS__vs__Level8_AlphaZero": [
+      191,
+      7,
+      2
+    ],
+    "Level8_AlphaZero__vs__Level7_GuidedMCTS": [
+      2,
+      7,
+      191
+    ],
+    "Level4_MCTS_UCT__vs__Level8_AlphaZero": [
+      2,
+      5,
+      193
+    ],
+    "Level8_AlphaZero__vs__Level4_MCTS_UCT": [
+      193,
+      5,
+      2
     ]
   }
 }

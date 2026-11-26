@@ -361,6 +361,56 @@ def _compute_root_policy_target(
     return pi_4096, move_probs
 
 
+def _find_mate_in_1(board: chess.Board, legal_moves: List[chess.Move]) -> Optional[chess.Move]:
+    """Kiểm tra nhanh có nước chiếu hết ngay trong 1 nước hay không."""
+    for move in legal_moves:
+        if not board.gives_check(move):
+            continue
+        board.push(move)
+        is_mate = board.is_checkmate()
+        board.pop()
+        if is_mate:
+            return move
+    return None
+
+
+def _find_mate_in_2(board: chess.Board, legal_moves: List[chess.Move]) -> Optional[chess.Move]:
+    """Kiểm tra nhẹ chiếu hết cưỡng bức trong 2 nước (chỉ xét các nước chiếu tại gốc)."""
+    for move in legal_moves:
+        if not board.gives_check(move):
+            continue
+        board.push(move)
+        opp_moves = list(board.legal_moves)
+        if not opp_moves:
+            board.pop()
+            continue
+        forced_mate = True
+        for opp_move in opp_moves:
+            board.push(opp_move)
+            reply_moves = list(board.legal_moves)
+            has_mate_1 = _find_mate_in_1(board, reply_moves) is not None
+            board.pop()
+            if not has_mate_1:
+                forced_mate = False
+                break
+        board.pop()
+        if forced_mate:
+            return move
+    return None
+
+
+def _find_mate_blunders(board: chess.Board, legal_moves: List[chess.Move]) -> set:
+    """Tìm tập các nước đi tại gốc cho phép đối thủ chiếu hết cưỡng bức trong 1 hoặc 2 nước."""
+    blunders = set()
+    for move in legal_moves:
+        board.push(move)
+        opp_moves = list(board.legal_moves)
+        if _find_mate_in_1(board, opp_moves) is not None or _find_mate_in_2(board, opp_moves) is not None:
+            blunders.add(move)
+        board.pop()
+    return blunders
+
+
 def run_puct_search(
     board: chess.Board,
     model: Any,
@@ -378,6 +428,7 @@ def run_puct_search(
     eval_cache: Optional[EvalCache] = None,
     max_cache_size: int = 8192,
     batch_size: int = 1,
+    tactical_guardrail: bool = False,
 ) -> Tuple[chess.Move, Dict[str, Any], MCTSNode]:
     """
     Thực thi tìm kiếm Guided MCTS (PUCT) dẫn hướng bởi Policy Prior P(s, a) và Value Head V(s).
@@ -392,6 +443,48 @@ def run_puct_search(
         raise ValueError(f"Không có nước đi hợp lệ tại thế cờ: {board.fen()}")
 
     root_zobrist = compute_zobrist_hash(board)
+    if tactical_guardrail and eval_mode:
+        mate1 = _find_mate_in_1(board, legal_moves)
+        if mate1 is not None:
+            pi_4096 = np.zeros(4096, dtype=np.float32)
+            pi_4096[move_to_action_index(mate1, board.turn)] = 1.0
+            fast_root = MCTSNode(zobrist_key=root_zobrist)
+            return (
+                mate1,
+                {
+                    "nodes": 1.0,
+                    "simulations": 0.0,
+                    "depth": 1.0,
+                    "eval": 1.0,
+                    "root_value": 1.0,
+                    "cache_hits": 0.0,
+                    "time_sec": float(time.perf_counter() - t0),
+                    "pi": pi_4096,
+                    "visit_counts": {mate1.uci(): 1},
+                },
+                fast_root,
+            )
+        mate2 = _find_mate_in_2(board, legal_moves)
+        if mate2 is not None:
+            pi_4096 = np.zeros(4096, dtype=np.float32)
+            pi_4096[move_to_action_index(mate2, board.turn)] = 1.0
+            fast_root = MCTSNode(zobrist_key=root_zobrist)
+            return (
+                mate2,
+                {
+                    "nodes": float(len(legal_moves)),
+                    "simulations": 0.0,
+                    "depth": 3.0,
+                    "eval": 0.99,
+                    "root_value": 0.99,
+                    "cache_hits": 0.0,
+                    "time_sec": float(time.perf_counter() - t0),
+                    "pi": pi_4096,
+                    "visit_counts": {mate2.uci(): 1},
+                },
+                fast_root,
+            )
+
     history_counts = _build_history_zobrist_counts(board)
     cache_hits = 0
 
@@ -592,8 +685,14 @@ def run_puct_search(
     )
 
     if eval_mode or eff_temp <= 1e-3:
+        candidate_items = list(root.children.items())
+        if tactical_guardrail and len(candidate_items) > 1:
+            blunders = _find_mate_blunders(board, [m for m, _ in candidate_items])
+            safe_items = [(m, c) for m, c in candidate_items if m not in blunders]
+            if safe_items:
+                candidate_items = safe_items
         best_move, best_child = max(
-            root.children.items(),
+            candidate_items,
             key=lambda item: (item[1].visit_count, item[1].q_value, item[1].prior),
         )
     else:

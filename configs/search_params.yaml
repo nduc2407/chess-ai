@@ -108,15 +108,16 @@ alpha_beta:                     # Cấp 3
 vanilla_mcts:                   # Cấp 4 (chess_ai/search/mcts_uct.py)
   c_uct: 1.414
   default_simulations: 400
-  ablation_simulations: [50, 100, 200, 400, 800, 1000]
+  ablation_simulations: [50, 100, 200, 400, 800]
   max_rollout_depth: 60         # Cắt ngắn rollout sau 60 plies để tránh rollout ngẫu nhiên quá dài
   rollout_cutoff_eval: "static_tanh" # Dùng tanh(static_eval / 600.0) khi chạm trần max_rollout_depth
   subtree_reuse: true
 
 guided_mcts:                    # Cấp 7 (chess_ai/search/mcts_puct.py)
-  c_puct: 1.414
-  default_simulations: 400
-  ablation_simulations: [50, 100, 200, 400, 800, 1000]
+  c_puct: 1.15
+  fpu_reduction: 0.30
+  default_simulations: 500
+  ablation_simulations: [50, 100, 200, 400, 800]
   subtree_reuse: true
   eval_mode:                    # Chế độ thi đấu Arena / Đánh giá thực nghiệm
     use_dirichlet: false        # Tắt nhiễu khi thi đấu chính thức để đạt sức cờ tối đa
